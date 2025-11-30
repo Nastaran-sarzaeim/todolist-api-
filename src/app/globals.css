@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
+/* LIGHT MODE */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Main colors */
+  --main-1: #0F6C59;
+  --main-2: #16A085;
+  --main-3: #81EED9;
+
+  /* Error colors */
+  --error-1: #FF7C7C;
+  --error-2: #FF0101;
+  --error-3: #C70000;
+
+  /* Warning colors */
+  --warning-1: #FFD770;
+  --warning-2: #FFB800;
+  --warning-3: #B88400;
+
+  /* Success colors */
+  --success-1: #83FFB6;
+  --success-2: #07FF6E;
+  --success-3: #00C853;
+
+  /* Light shades */
+  --shade-1: #FFFFFF;
+  --shade-2: #F4F4F4;
+  --shade-3: #D2D2D2;
+  --shade-4: #3333331A;
+  --shade-5: #33333380;
+
+  /* Gray shades (existing) */
+  --gray: #9d9d9d;
+
+  /* Card & muted */
+  --card: #ffffff;
+  --muted: #f4f4f4;
+
+  --font-bodoni: var(--font-bodoni);
 }
 
+/* DARK MODE */
+:root.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+
+  /* Main colors */
+  --main-1: #0F6C59;
+  --main-2: #16A085;
+  --main-3: #81EED9;
+
+  /* Error colors */
+  --error-1: #FF7C7C;
+  --error-2: #FF0101;
+  --error-3: #C70000;
+
+  /* Warning colors */
+  --warning-1: #FFD770;
+  --warning-2: #FFB800;
+  --warning-3: #B88400;
+
+  /* Success colors */
+  --success-1: #83FFB6;
+  --success-2: #07FF6E;
+  --success-3: #00C853;
+
+  /* Dark shades */
+  --shade-1: #A4A4A4;
+  --shade-2: #777777;
+  --shade-3: #333333;
+  --shade-4: #3333331A;
+  --shade-5: #33333380;
+
+  /* Card & muted */
+  --card: #1b1b1b;
+  --muted: #2b2b2b;
+
+  --gray: #7c7c7c;
+}
+
+/* MAKE VARIABLES AVAILABLE TO TAILWIND */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Main */
+  --color-main-1: var(--main-1);
+  --color-main-2: var(--main-2);
+  --color-main-3: var(--main-3);
+
+  /* Error */
+  --color-error-1: var(--error-1);
+  --color-error-2: var(--error-2);
+  --color-error-3: var(--error-3);
+
+  /* Warning */
+  --color-warning-1: var(--warning-1);
+  --color-warning-2: var(--warning-2);
+  --color-warning-3: var(--warning-3);
+
+  /* Success */
+  --color-success-1: var(--success-1);
+  --color-success-2: var(--success-2);
+  --color-success-3: var(--success-3);
+
+  /* Light shades */
+  --color-shade-1: var(--shade-1);
+  --color-shade-2: var(--shade-2);
+  --color-shade-3: var(--shade-3);
+  --color-shade-4: var(--shade-4);
+  --color-shade-5: var(--shade-5);
+
+  /* Card & muted */
+  --color-card: var(--card);
+  --color-muted: var(--muted);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
 }
