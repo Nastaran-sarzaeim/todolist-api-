@@ -43,7 +43,7 @@ export default function NewTaskButton({ setTasks }) {
             onClick={() => setOpen(false)}
           ></div>
 
-          <div className="bg-background rounded-lg p-6 w-full max-w-md mt-20 relative z-10">
+          <div className="bg-background rounded-lg p-6 w-full max-w-2xl mt-20 relative z-10 mx-6 sm:mx-10">
             <h1 className="text-2xl font-bold mb-4 text-main-2">New Task</h1>
             <div className="relative w-full mb-4">
               <input

@@ -8,7 +8,7 @@ import { patchTask } from "@/api/api";
 export default function TodoList({ data }) {
   const [tasks, setTasks] = useState(data || []);
   const [pendingTaskId, setPendingTaskId] = useState(null);
-  const [filter, setFilter] = useState("All"); // All | Today | Completed
+  const [filter, setFilter] = useState("All");
 
   const toggleTask = async (task) => {
     setPendingTaskId(task.id);
@@ -43,13 +43,13 @@ export default function TodoList({ data }) {
   
 
   return (
-    <div className="min-h-screen px-6 md:px-20 py-10 bg-background text-foreground transition">
-      <div className="flex gap-3 items-center mb-10">
+    <div className="min-h-screen py-10 bg-background text-foreground transition px-4 md:px-20 sm:px-10">
+      <div className="flex gap-2 items-center mb-10">
         {["All", "Today", "Completed"].map((f) => (
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={`px-4 py-2 rounded-lg cursor-pointer ${
+            className={`px-3 py-2 rounded-lg cursor-pointer ${
               filter === f ? "bg-main-2 text-white" : "text-171717"
             }`}
           >

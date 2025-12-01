@@ -4,6 +4,7 @@ export default function TasksList({ tasks, toggleTask, pendingTaskId, filter }) 
   const now = new Date();
   const iranToday = new Date(now.getTime() + iranOffset).toISOString().slice(0, 10);
 
+  // Tasks created today
   const todayTasks = tasks.filter((task) => {
     const date = new Date(new Date(task.createdAt).getTime() + iranOffset)
       .toISOString()
@@ -13,6 +14,7 @@ export default function TasksList({ tasks, toggleTask, pendingTaskId, filter }) 
 
   const notDoneToday = todayTasks.filter((t) => !t.isDone);
   const doneToday = todayTasks.filter((t) => t.isDone);
+
   const doneAll = tasks.filter((t) => t.isDone);
   const notDoneAll = tasks.filter((t) => !t.isDone);
 
@@ -28,8 +30,14 @@ export default function TasksList({ tasks, toggleTask, pendingTaskId, filter }) 
           ${pendingTaskId === task.id ? "opacity-50 cursor-not-allowed" : ""}`}
       >
         {task.isDone && (
-          <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 text-white" fill="none"
-            viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-3 h-3 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="3"
+          >
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         )}
@@ -47,34 +55,28 @@ export default function TasksList({ tasks, toggleTask, pendingTaskId, filter }) 
 
   return (
     <div className="mb-10">
-
       {filter === "All" && (
-        <>
-          <h3 className="text-sm text-gray-light mb-2">Today</h3>
-          {notDoneAll.map(renderTask)}
-          <br />
-
-          <h3 className="text-sm text-gray-light mb-2">Completed</h3>
-          {doneAll.map(renderTask)}
-        </>
-      )}
-
-      {filter === "Today" && (
         <>
           <h3 className="text-sm text-gray-light mb-2">Today</h3>
           {notDoneToday.length === 0 && <p>No tasks found.</p>}
           {notDoneToday.map(renderTask)}
 
           <br />
-          <h3 className="text-sm text-gray-light mb-2">Completed Today</h3>
-          {doneToday.length === 0 && <p>No completed tasks.</p>}
-          {doneToday.map(renderTask)}
+          <h3 className="text-sm text-gray-light mb-2">Completed</h3>
+          {doneAll.length === 0 && <p>No completed tasks.</p>}
+          {doneAll.map(renderTask)}
+        </>
+      )}
+
+      {filter === "Today" && (
+        <>
+          {notDoneToday.length === 0 && <p>No tasks found.</p>}
+          {notDoneToday.map(renderTask)}
         </>
       )}
 
       {filter === "Completed" && (
         <>
-          <h3 className="text-sm text-gray-light mb-2">Completed</h3>
           {doneAll.length === 0 && <p>No completed tasks.</p>}
           {doneAll.map(renderTask)}
         </>
